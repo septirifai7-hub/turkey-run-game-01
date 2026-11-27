@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gobble's Great Escape — a turkey escape game</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; padding: 0; background: #241708; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { display: block; width: min(100vw, 160vh); height: auto; background: #7a9b4e; }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="800"></canvas>
+<script>
+  // Any load error is recorded for the play-test harness; the game loop
+  // records its own errors as window.__gameError.
+  window.__shotReady = false;
+  window.addEventListener('error', (event) => {
+    window.__gameError = String(event.message || event.error || 'load error');
+  });
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
